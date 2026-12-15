@@ -17,14 +17,14 @@ Python dictionary(tasks) < json.dump() [save] | json.load [read] > tasks.json (t
 
 root = tk.Tk() # create root window
 root.title("< To Do >")
-root.geometry("313x550")
+root.geometry("313x500")
 root.resizable(False,False)
 
 
 #Main window
 img=Image.open("C:/Users/thila/Pictures/Vero/Dreamy Pastel Bamboo Wind Chimes.jpeg")
 back_img = ImageTk.PhotoImage(
-    img.resize((313,550),Image.Resampling.LANCZOS))
+    img.resize((313,500),Image.Resampling.LANCZOS))
 welcome_img=Image.open("C:/Users/thila/Pictures/Vero/Welcome_background.jpeg")
 welcome_back_img = ImageTk.PhotoImage(
     welcome_img.resize((260,80),Image.Resampling.LANCZOS))
@@ -38,10 +38,12 @@ def make_page(parent_window):
 
 home_page = make_page(root)
 todo_page = make_page(root)
-important_stuff_page = make_page(root)
+notes_page = make_page(root)
+# pwdlinks_page = make_page(root)
+# ledger_page = make_page(root)
 
 #-------Home page-------
-home_canvas = tk.Canvas(home_page, width=313, height=550, highlightthickness=0)
+home_canvas = tk.Canvas(home_page, width=313, height=500, highlightthickness=0)
 home_canvas.place(x=0, y=0)
 
 #full-page bamboo background
@@ -61,11 +63,15 @@ home_canvas.create_text(
 
 #Create buttons on the home page
 def home_page_buttons(link_page,y_position):
-    button_text_list = ["To-Do List", "Important Notes"]
+    button_text_list = ["To-Do List", "Notes", "Passwords & Links", "Ledger"]
     if link_page == todo_page:
         button_text = button_text_list[0]
-    elif link_page == important_stuff_page:
+    elif link_page == notes_page:
         button_text = button_text_list[1]
+    # elif link_page == pwdlinks_page:
+    #     button_text = button_text_list[2]
+    # elif link_page == ledger_page:
+    #     button_text = button_text_list[3]
     else:
         return
     btn=tk.Button(home_page,
@@ -87,7 +93,9 @@ def home_page_buttons(link_page,y_position):
 
 
 home_page_buttons(todo_page,210)
-home_page_buttons(important_stuff_page,260)
+home_page_buttons(notes_page,260)
+#home_page_buttons(pwdlinks_page,310)
+#home_page_buttons(ledger_page,360)
 
 
 def show_page(page):
@@ -95,7 +103,6 @@ def show_page(page):
 
 today = date.today()
 
-#------To-Do page-----
 
 #Back to home page
 def back_home_button(current_page):
@@ -117,8 +124,12 @@ def back_home_button(current_page):
     btn.place(x=298, y=38, anchor="se")
 
 back_home_button(todo_page)
-back_home_button(important_stuff_page)
+back_home_button(notes_page)
+# back_home_button(pwdlinks_page)
+# back_home_button(ledger_page)
 
+
+#------To-Do page-----
 #Sector 1 - Calendar
 calendar=Calendar(
     todo_page,
@@ -284,7 +295,7 @@ def show_tasks(event=None):
         task_cards_frame.update_idletasks()
         task_cards_frame.yview_moveto(scroll_pos)
 
-        #putting the cards in to the scrollong area
+        #putting the cards in to the scrolling area
         task_cards_frame.window_create(tk.END, window=card, pady=3)
         task_cards_frame.insert(tk.END, "\n") # entering position. each new card goes after the previous one
 
@@ -344,9 +355,9 @@ add_button = tk.Button(
 add_button.pack(side="left",padx=3)
 
 
-#-------Important notes page-------
+#------- Notes page-------
 notes = tk.scrolledtext.ScrolledText(
-    important_stuff_page,
+    notes_page,
     wrap="word",
     bg="white",
     fg="black",
@@ -370,17 +381,54 @@ def save_sticky_notes():
 if os.path.exists(Notes_file):
     with open(Notes_file,"r")as file2:
         notes.insert("1.0",file2.read())
-tk.Button(important_stuff_page, width=8,text="Save", command=save_sticky_notes).place(relx=1.0, rely=1.0, anchor="se", x=-20, y=-5)
+tk.Button(notes_page, width=8,text="Save", command=save_sticky_notes).place(relx=1.0, rely=1.0, anchor="se", x=-20, y=-5)
 
 def on_app_close():
     save_sticky_notes()
     root.destroy()
 root.protocol("WM_DELETE_WINDOW",on_app_close)
 
-# Adding links to the text
+# #------Passwords and links page-----
+#
+#
+# #-------Ledger page-------
+# tree_container = tk.Frame(ledger_page, bg="white")
+# tree_container.place(x=16, y=50, width=375, height=575)
+#
+#
+# table_columns = ("Number", "Date","Details","Credit", "Balance")
+#
+# tree_table=ttk.Treeview(tree_container,
+#                         columns=table_columns,
+#                         show="headings")
+# tree_table.heading("Number", text="No.")
+# tree_table.heading("Date", text= "Date")
+# tree_table.heading("Details", text= "Details")
+# tree_table.heading("Credit", text= "Credit")
+# tree_table.heading("Balance", text= "Balance")
+#
+# tree_table.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+#
+# tree_table.column("Number",width=25)
+# tree_table.column("Date",width=47)
+# tree_table.column("Details",width=92)
+# tree_table.column("Credit",width=92)
+# tree_table.column("Balance",width=92)
+#
+# # 1. Load file
+# Ledger_file = "Ledger.json"
+#
+# if os.path.exists(Ledger_file):
+#     with open("Ledger.json","r") as file3:
+#         items = json.load(file3)
+# else:
+#     items = []
+# 2. User input
 
 
+# 3. Change the variable
 
+# 4. Save
 
 show_page(home_page)
 date_markers()
