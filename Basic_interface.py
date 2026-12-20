@@ -215,9 +215,9 @@ task_cards_frame = tk.scrolledtext.ScrolledText(
 task_cards_frame.vbar.config(cursor="hand2")
 
 task_cards_frame.place(x=19,
-            y=292,
+            y=285,
             width=275,
-            height=243)
+            height=200)
 
 task_cards_frame.tag_config("empty",justify="center",font=("Arial",11))
 task_cards_frame.bind("<Key>",lambda e:"break") # prevent the user from typing into the task card
@@ -369,7 +369,7 @@ notes.place(relx=0.5,
             rely=0.5,
             anchor="center",
             width=283,
-            height=450)
+            height=400)
 
 Notes_file= "Notes.txt"
 
