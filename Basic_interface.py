@@ -16,7 +16,7 @@ Python dictionary(tasks) < json.dump() [save] | json.load [read] > tasks.json (t
 '''
 
 root = tk.Tk() # create root window
-root.title("< To Do >")
+root.title("< Note Taker >")
 root.geometry("313x500")
 root.resizable(False,False)
 
